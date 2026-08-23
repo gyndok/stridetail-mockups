@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stridetail mockups — Round 0</title>
+<style>
+  body { margin:0; font-family:-apple-system,Inter,system-ui,sans-serif; background:#faf7f2; color:#2b1d12; }
+  main { max-width:1180px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:32px; letter-spacing:-1px; margin:0 0 6px; }
+  h2 { font-size:22px; margin:48px 0 6px; }
+  h3 { margin:14px 0 4px; }
+  .subtitle { color:#6b5b4e; margin:0 0 14px; font-size:15px; }
+  .note { background:#fff; border:1px solid #f0d9c2; border-radius:16px; padding:14px 18px; margin:18px 0; }
+  .chosen { display:inline-block; margin-left:8px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; background:#e8642c; color:#fff; border-radius:999px; padding:3px 9px; vertical-align:middle; }
+  .phone-card { border-radius:18px; padding:14px; }
+  .phone-card[data-choice="b"] { background:#fff; box-shadow:0 2px 0 #f0d9c2; }
+  ol li { margin:6px 0; }
+  a { color:#e8642c; font-weight:700; }
+</style></head>
+<body><main>
+<h1>Stridetail — Round 0</h1>
+<p class="subtitle">Early look-and-feel mockups for the walker app. Nothing here is final; colors, icons and copy are placeholders.</p>
+
+<div class="note">
+  <b>How to give feedback:</b> reply on the GitHub issue linked at the bottom of this page (or just answer the email). Be blunt — "I'd never tap that" is more useful than "looks nice".
+</div>
+
+<h2>1. Visual direction</h2>
+<p class="subtitle">The same walker "Today" screen in four styles. We picked <b>B</b>. Does that feel right for how you want clients and walkers to see your business?</p>
+<style>
+  .phones { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; margin: 24px 0; }
+  .phone-card { cursor:pointer; border-radius: 18px; padding: 14px; border: 2px solid transparent; transition: border-color .15s; }
+  .phone-card.selected { border-color: #3b82f6; }
+  .phone { width: 270px; height: 560px; margin: 0 auto; border-radius: 38px; overflow:hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); position:relative; font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; }
+  .phone * { box-sizing:border-box; }
+  .notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:90px; height:26px; border-radius:20px; background:#000; z-index:5; }
+  .scr { height:100%; padding: 52px 16px 0; display:flex; flex-direction:column; gap:12px; }
+  .tabbar { position:absolute; bottom:0; left:0; right:0; height:64px; display:flex; justify-content:space-around; align-items:center; font-size:10px; padding-bottom:8px; }
+  .tabbar span { display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .tabbar i { display:block; width:20px; height:20px; border-radius:6px; opacity:.6; }
+  .phone-meta h3 { margin: 14px 0 4px; }
+  .phone-meta p { margin: 0 0 6px; font-size: 13px; opacity:.85; }
+  .phone-meta .insp { font-size: 12px; opacity:.6; }
+
+  /* A — Clean Utility */
+  .a { background:#f7f7f8; color:#111; }
+  .a .hdr { display:flex; justify-content:space-between; align-items:baseline; }
+  .a .hdr b { font-size:26px; letter-spacing:-.5px; }
+  .a .hdr small { color:#6b7280; font-size:12px; }
+  .a .next { background:#fff; border-radius:14px; padding:14px; border:1px solid #e5e7eb; }
+  .a .next .t { font-size:11px; color:#2563eb; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .a .next .n { font-size:18px; font-weight:600; margin-top:4px; }
+  .a .next .d { font-size:12px; color:#6b7280; margin-top:2px; }
+  .a .btn { margin-top:12px; background:#2563eb; color:#fff; text-align:center; border-radius:10px; padding:11px; font-weight:600; font-size:14px; }
+  .a .row { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:11px 12px; display:flex; gap:10px; align-items:center; }
+  .a .row .tm { font-size:12px; color:#6b7280; width:44px; }
+  .a .row .nm { font-size:14px; font-weight:500; }
+  .a .row .sv { font-size:11px; color:#6b7280; }
+  .a .tabbar { background:#fff; border-top:1px solid #e5e7eb; color:#6b7280; }
+  .a .tabbar i { background:#9ca3af; }
+  .a .tabbar .on { color:#2563eb; } .a .tabbar .on i { background:#2563eb; opacity:1; }
+
+  /* B — Bold & Warm */
+  .b { background:#fff4e6; color:#2b1d12; }
+  .b .hdr b { font-size:30px; font-weight:800; letter-spacing:-1px; display:block; }
+  .b .hdr small { font-size:13px; color:#8a5a2b; font-weight:600; }
+  .b .next { background:#e8642c; color:#fff; border-radius:24px; padding:18px; position:relative; overflow:hidden; }
+  .b .next .t { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }
+  .b .next .n { font-size:24px; font-weight:800; margin-top:6px; line-height:1.05; }
+  .b .next .d { font-size:13px; margin-top:6px; opacity:.9; }
+  .b .btn { margin-top:14px; background:#fff; color:#e8642c; text-align:center; border-radius:999px; padding:12px; font-weight:800; font-size:15px; }
+  .b .row { background:#fff; border-radius:18px; padding:12px 14px; display:flex; gap:12px; align-items:center; box-shadow:0 2px 0 #f0d9c2; }
+  .b .av { width:38px; height:38px; border-radius:50%; background:#ffd6b0; flex-shrink:0; }
+  .b .row .nm { font-size:15px; font-weight:700; }
+  .b .row .sv { font-size:12px; color:#8a5a2b; }
+  .b .row .tm { margin-left:auto; font-weight:800; color:#e8642c; font-size:13px; }
+  .b .tabbar { background:#fff; border-radius:24px 24px 0 0; color:#b08968; }
+  .b .tabbar i { background:#b08968; border-radius:50%; }
+  .b .tabbar .on { color:#e8642c; } .b .tabbar .on i { background:#e8642c; opacity:1; }
+
+  /* C — Dark Field Mode */
+  .c { background:#0b0f14; color:#f3f4f6; }
+  .c .hdr { display:flex; justify-content:space-between; align-items:baseline; }
+  .c .hdr b { font-size:24px; font-weight:700; }
+  .c .hdr small { font-size:12px; color:#86efac; font-weight:600; }
+  .c .map { height:150px; border-radius:16px; background:
+      linear-gradient(#1a2230 1px, transparent 1px) 0 0/18px 18px,
+      linear-gradient(90deg,#1a2230 1px, transparent 1px) 0 0/18px 18px, #121824; position:relative; overflow:hidden; }
+  .c .map:after { content:""; position:absolute; left:20px; top:110px; width:160px; height:60px; border-top:3px solid #22c55e; border-radius:60% 30% 0 0; transform:rotate(-18deg); }
+  .c .map .pin { position:absolute; right:40px; top:30px; width:14px; height:14px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 6px rgba(34,197,94,.25); }
+  .c .next { background:#151c27; border-radius:16px; padding:14px; border:1px solid #1f2937; }
+  .c .next .n { font-size:18px; font-weight:700; }
+  .c .next .d { font-size:12px; color:#9ca3af; margin-top:3px; }
+  .c .btn { margin-top:12px; background:#22c55e; color:#05200f; text-align:center; border-radius:12px; padding:14px; font-weight:800; font-size:16px; }
+  .c .row { display:flex; gap:10px; align-items:center; padding:10px 4px; border-bottom:1px solid #1f2937; }
+  .c .row .tm { font-size:12px; color:#9ca3af; width:44px; font-variant-numeric: tabular-nums; }
+  .c .row .nm { font-size:14px; font-weight:600; }
+  .c .row .sv { font-size:11px; color:#9ca3af; }
+  .c .tabbar { background:#0b0f14; border-top:1px solid #1f2937; color:#6b7280; }
+  .c .tabbar i { background:#6b7280; }
+  .c .tabbar .on { color:#22c55e; } .c .tabbar .on i { background:#22c55e; opacity:1; }
+
+  /* D — Soft Editorial */
+  .d { background:#fbfaf7; color:#1f2937; }
+  .d .hdr b { font-size:28px; font-weight:600; font-family: Georgia, "Times New Roman", serif; display:block; letter-spacing:-.3px; }
+  .d .hdr small { font-size:13px; color:#6b7280; }
+  .d .next { background:linear-gradient(135deg,#dbeafe,#e0e7ff); border-radius:22px; padding:16px; display:flex; gap:12px; align-items:center; }
+  .d .bigav { width:56px; height:56px; border-radius:18px; background:#93c5fd; flex-shrink:0; }
+  .d .next .n { font-size:17px; font-weight:600; }
+  .d .next .d2 { font-size:12px; color:#4b5563; margin-top:2px; }
+  .d .btn { background:#1f2937; color:#fff; text-align:center; border-radius:14px; padding:12px; font-weight:600; font-size:14px; }
+  .d .row { display:flex; gap:12px; align-items:center; background:#fff; border-radius:16px; padding:10px 12px; border:1px solid #efede8; }
+  .d .av { width:40px; height:40px; border-radius:12px; background:#fde68a; flex-shrink:0; }
+  .d .row .nm { font-size:14px; font-weight:600; }
+  .d .row .sv { font-size:12px; color:#6b7280; }
+  .d .row .tm { margin-left:auto; font-size:12px; color:#6b7280; }
+  .d .tabbar { background:#fbfaf7; color:#9ca3af; }
+  .d .tabbar i { background:#d1d5db; border-radius:50%; }
+  .d .tabbar .on { color:#1f2937; } .d .tabbar .on i { background:#1f2937; opacity:1; }
+</style>
+
+<div class="phones">
+
+  <div class="phone-card" data-choice="a">
+    <div class="phone a"><div class="notch"></div>
+      <div class="scr">
+        <div class="hdr"><b>Today</b><small>Fri, Aug 22 · 6 visits</small></div>
+        <div class="next">
+          <div class="t">Up next · 9:30</div>
+          <div class="n">Biscuit · 30-min walk</div>
+          <div class="d">1418 Maple St · 0.8 mi away</div>
+          <div class="btn">Start walk</div>
+        </div>
+        <div class="row"><div class="tm">10:30</div><div><div class="nm">Luna &amp; Max</div><div class="sv">Group walk · 45 min</div></div></div>
+        <div class="row"><div class="tm">12:00</div><div><div class="nm">Pepper</div><div class="sv">Drop-in · feed + meds</div></div></div>
+        <div class="row"><div class="tm">2:00</div><div><div class="nm">Rosie</div><div class="sv">Puppy visit · 20 min</div></div></div>
+      </div>
+      <div class="tabbar"><span class="on"><i></i>Today</span><span><i></i>Schedule</span><span><i></i>Messages</span><span><i></i>Clients</span></div>
+    </div>
+    <div class="phone-meta">
+      <h3>A · Clean Utility</h3>
+      <p>Quiet, iOS-native feel. One accent color, crisp cards, information first.</p>
+      <div class="insp">Inspiration: Bluesky, Notion Calendar, Linear mobile</div>
+    </div>
+  </div>
+
+  <div class="phone-card" data-choice="b">
+    <div class="phone b"><div class="notch"></div>
+      <div class="scr">
+        <div class="hdr"><b>Morning, Emma</b><small>6 visits · first at 9:30</small></div>
+        <div class="next">
+          <div class="t">Up next</div>
+          <div class="n">Biscuit's<br>30-min walk</div>
+          <div class="d">1418 Maple St · leaves in 25 min</div>
+          <div class="btn">I'm on my way →</div>
+        </div>
+        <div class="row"><div class="av"></div><div><div class="nm">Luna &amp; Max</div><div class="sv">Group walk · 45 min</div></div><div class="tm">10:30</div></div>
+        <div class="row"><div class="av"></div><div><div class="nm">Pepper</div><div class="sv">Feed + meds</div></div><div class="tm">12:00</div></div>
+        <div class="row"><div class="av"></div><div><div class="nm">Rosie</div><div class="sv">Puppy visit</div></div><div class="tm">2:00</div></div>
+      </div>
+      <div class="tabbar"><span class="on"><i></i>Today</span><span><i></i>Schedule</span><span><i></i>Chat</span><span><i></i>Pets</span></div>
+    </div>
+    <div class="phone-meta">
+      <h3>B · Bold &amp; Warm <span class="chosen">chosen</span></h3>
+      <p>Friendly, rounded, big type, warm palette. Feels like a consumer app, not a back-office tool.</p>
+      <div class="insp">Inspiration: Partiful, Duolingo, Cash App</div>
+    </div>
+  </div>
+
+  <div class="phone-card" data-choice="c">
+    <div class="phone c"><div class="notch"></div>
+      <div class="scr">
+        <div class="hdr"><b>Today</b><small>● GPS ready</small></div>
+        <div class="map"><div class="pin"></div></div>
+        <div class="next">
+          <div class="n">Biscuit · 30-min walk · 9:30</div>
+          <div class="d">1418 Maple St · 0.8 mi · code in notes</div>
+          <div class="btn">START</div>
+        </div>
+        <div class="row"><div class="tm">10:30</div><div><div class="nm">Luna &amp; Max</div><div class="sv">Group walk</div></div></div>
+        <div class="row"><div class="tm">12:00</div><div><div class="nm">Pepper</div><div class="sv">Feed + meds</div></div></div>
+      </div>
+      <div class="tabbar"><span class="on"><i></i>Today</span><span><i></i>Route</span><span><i></i>Inbox</span><span><i></i>More</span></div>
+    </div>
+    <div class="phone-meta">
+      <h3>C · Dark Field Mode</h3>
+      <p>Built for outdoors and one hand: dark, high contrast, huge tap targets, map up front.</p>
+      <div class="insp">Inspiration: Strava, Cash App, Uber Driver</div>
+    </div>
+  </div>
+
+  <div class="phone-card" data-choice="d">
+    <div class="phone d"><div class="notch"></div>
+      <div class="scr">
+        <div class="hdr"><b>Good morning</b><small>Six visits today. Biscuit first.</small></div>
+        <div class="next">
+          <div class="bigav"></div>
+          <div><div class="n">Biscuit · 9:30</div><div class="d2">30-min walk · 1418 Maple St</div></div>
+        </div>
+        <div class="btn">Start Biscuit's walk</div>
+        <div class="row"><div class="av"></div><div><div class="nm">Luna &amp; Max</div><div class="sv">Group walk · 45 min</div></div><div class="tm">10:30</div></div>
+        <div class="row"><div class="av" style="background:#fecaca"></div><div><div class="nm">Pepper</div><div class="sv">Feed + meds</div></div><div class="tm">12:00</div></div>
+        <div class="row"><div class="av" style="background:#bbf7d0"></div><div><div class="nm">Rosie</div><div class="sv">Puppy visit</div></div><div class="tm">2:00</div></div>
+      </div>
+      <div class="tabbar"><span class="on"><i></i>Today</span><span><i></i>Calendar</span><span><i></i>Messages</span><span><i></i>Profile</span></div>
+    </div>
+    <div class="phone-meta">
+      <h3>D · Soft Editorial</h3>
+      <p>Calm, photo-forward, pet avatars everywhere, serif headlines. Premium and gentle.</p>
+      <div class="insp">Inspiration: Airbnb, Headspace, Rover</div>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle">These are directions, not final designs — colors, icons and copy are placeholders. Any can be mixed (e.g. B's warmth with C's active-walk screen).</p>
+
+
+<h2>2. The active-walk screen</h2>
+<p class="subtitle">This is the screen you'd use outdoors with one hand, often in sun glare. Both keep B's look; the second flips dark only while a walk is recording. The plan is to make this a setting you can toggle — which should be the <i>default</i>?</p>
+<style>
+  .phones { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin: 24px 0; max-width: 760px; }
+  .phone-card { cursor:pointer; border-radius: 18px; padding: 14px; border: 2px solid transparent; }
+  .phone-card.selected { border-color: #3b82f6; }
+  .phone { width: 270px; height: 560px; margin: 0 auto; border-radius: 38px; overflow:hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); position:relative; font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; }
+  .phone * { box-sizing:border-box; }
+  .notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:90px; height:26px; border-radius:20px; background:#000; z-index:5; }
+  .phone-meta h3 { margin: 14px 0 4px; } .phone-meta p { margin:0; font-size:13px; opacity:.85; }
+
+  .map { position:absolute; inset:0; background:
+      linear-gradient(#e9dccb 1px, transparent 1px) 0 0/22px 22px,
+      linear-gradient(90deg,#e9dccb 1px, transparent 1px) 0 0/22px 22px, #f3e9dc; }
+  .map.dark { background:
+      linear-gradient(#1c2532 1px, transparent 1px) 0 0/22px 22px,
+      linear-gradient(90deg,#1c2532 1px, transparent 1px) 0 0/22px 22px, #121a26; }
+  .path { position:absolute; left:40px; top:150px; width:190px; height:110px; border:4px solid #e8642c; border-color:#e8642c transparent transparent #e8642c; border-radius:70% 40% 0 60%; transform:rotate(-12deg); }
+  .dot { position:absolute; left:196px; top:128px; width:16px; height:16px; border-radius:50%; background:#e8642c; box-shadow:0 0 0 8px rgba(232,100,44,.25); }
+
+  .top { position:absolute; top:48px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:center; }
+  .pill { border-radius:999px; padding:7px 12px; font-size:12px; font-weight:800; }
+  .sheet { position:absolute; left:0; right:0; bottom:0; border-radius:28px 28px 0 0; padding:16px 16px 18px; }
+  .grab { width:40px; height:5px; border-radius:3px; margin:0 auto 12px; }
+  .stats { display:flex; justify-content:space-between; margin-bottom:14px; }
+  .stat b { display:block; font-size:24px; font-weight:800; letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+  .stat small { font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; opacity:.7; }
+  .acts { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px; }
+  .act { border-radius:16px; padding:10px 4px; text-align:center; font-size:10px; font-weight:700; }
+  .act i { display:block; width:22px; height:22px; border-radius:50%; margin:0 auto 5px; }
+  .end { border-radius:999px; padding:14px; text-align:center; font-weight:800; font-size:16px; }
+
+  /* warm */
+  .w .top .pill.l { background:#fff; color:#2b1d12; }
+  .w .top .pill.r { background:#e8642c; color:#fff; }
+  .w .sheet { background:#fff4e6; color:#2b1d12; box-shadow:0 -8px 30px rgba(0,0,0,.12); }
+  .w .grab { background:#e6cdb4; }
+  .w .act { background:#fff; color:#2b1d12; box-shadow:0 2px 0 #f0d9c2; }
+  .w .act i { background:#ffd6b0; }
+  .w .end { background:#e8642c; color:#fff; }
+
+  /* dark sheet */
+  .k .top .pill.l { background:#0b0f14; color:#fff; }
+  .k .top .pill.r { background:#e8642c; color:#fff; }
+  .k .sheet { background:#0b0f14; color:#f3f4f6; }
+  .k .grab { background:#374151; }
+  .k .act { background:#1a2230; color:#f3f4f6; }
+  .k .act i { background:#e8642c; }
+  .k .end { background:#e8642c; color:#fff; }
+  .k .path { border-color:#ff8a50 transparent transparent #ff8a50; }
+  .k .dot { background:#ff8a50; box-shadow:0 0 0 8px rgba(255,138,80,.25); }
+</style>
+
+<div class="phones">
+
+  <div class="phone-card" data-choice="warm">
+    <div class="phone w"><div class="notch"></div>
+      <div class="map"></div><div class="path"></div><div class="dot"></div>
+      <div class="top"><span class="pill l">🐶 Biscuit</span><span class="pill r">● 12:41</span></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="stats">
+          <div class="stat"><b>12:41</b><small>time</small></div>
+          <div class="stat"><b>0.6</b><small>miles</small></div>
+          <div class="stat"><b>2</b><small>events</small></div>
+        </div>
+        <div class="acts">
+          <div class="act"><i></i>Pee</div><div class="act"><i></i>Poop</div><div class="act"><i></i>Photo</div><div class="act"><i></i>Note</div>
+        </div>
+        <div class="end">Finish walk</div>
+      </div>
+    </div>
+    <div class="phone-meta">
+      <h3>1 · Warm throughout</h3>
+      <p>Same cream + orange palette as the rest of the app. Light map. Consistent brand everywhere.</p>
+    </div>
+  </div>
+
+  <div class="phone-card" data-choice="dark-sheet">
+    <div class="phone k"><div class="notch"></div>
+      <div class="map dark"></div><div class="path"></div><div class="dot"></div>
+      <div class="top"><span class="pill l">🐶 Biscuit</span><span class="pill r">● 12:41</span></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="stats">
+          <div class="stat"><b>12:41</b><small>time</small></div>
+          <div class="stat"><b>0.6</b><small>miles</small></div>
+          <div class="stat"><b>2</b><small>events</small></div>
+        </div>
+        <div class="acts">
+          <div class="act"><i></i>Pee</div><div class="act"><i></i>Poop</div><div class="act"><i></i>Photo</div><div class="act"><i></i>Note</div>
+        </div>
+        <div class="end">Finish walk</div>
+      </div>
+    </div>
+    <div class="phone-meta">
+      <h3>2 · "Field mode" while walking</h3>
+      <p>Only the active-walk screen flips dark with orange accents — higher contrast in sunlight, less battery on OLED. Everything else stays warm.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle">Either way: one-tap event buttons, live timer/distance, big finish button, sheet drags up for notes &amp; meds checklist.</p>
+
+
+<h2>Questions for Round 0</h2>
+<ol>
+  <li>Direction B: yes / no / "yes but…"?</li>
+  <li>Active walk: warm or dark by default?</li>
+  <li>On the Today screen, what's missing that you'd want to see before you leave the house?</li>
+  <li>The four quick buttons during a walk are Pee · Poop · Photo · Note. Which would you swap (Ate? Drank? Meds?)?</li>
+  <li>Anything that makes you think "that's Doggy Logs again"?</li>
+</ol>
+<p>Reply here: <a id="issue" href="https://github.com/gyndok/stridetail-mockups/issues">GitHub issue — Round 0</a></p>
+</main></body></html>
